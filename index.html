@@ -3,68 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- TODO: Replace with your name and tagline -->
   <title>Zaynab Ahmed Khan -  Bsc Computer Science at QMUL</title>
   <meta name="description" content="Portfolio of Zaynab Ahmed Khan — Bsc Computer Science at QMUL." />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
+    /* Only the active page is shown; the rest stay hidden until selected. */
+    .page { display: none; }
+    .page.is-active { display: block; animation: slideIn .35s ease both; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page.is-active { animation: none; }
+    }
+    /* Active nav link styling for consistency. */
+    .nav-link.is-active { color: #111827; }
+
+    /* Animated hamburger → X icon. */
+    .hamburger { position: relative; display: inline-block; width: 22px; height: 16px; }
+    .hamburger .bar {
+      position: absolute; left: 0; width: 100%; height: 2px;
+      background: currentColor; border-radius: 2px;
+      transition: top .3s ease, transform .3s ease, opacity .2s ease;
+    }
+    .hamburger .bar-top { top: 0; }
+    .hamburger .bar-mid { top: 7px; }
+    .hamburger .bar-bot { top: 14px; }
+    #menu-toggle[aria-expanded="true"] .bar-top { top: 7px; transform: rotate(45deg); }
+    #menu-toggle[aria-expanded="true"] .bar-mid { opacity: 0; }
+    #menu-toggle[aria-expanded="true"] .bar-bot { top: 7px; transform: rotate(-45deg); }
   </style>
 </head>
-<body class="bg-white text-gray-900">
+<body class="bg-white text-gray-900 min-h-screen flex flex-col">
 
   <!-- NAV -->
-  <nav class="flex items-center justify-between px-8 py-5 border-b border-gray-100 sticky top-0 bg-white/95 backdrop-blur-sm z-10">
-    <!-- TODO: Replace "Your Name" with your name or logo -->
-    <div class="font-semibold text-sm tracking-tight"><img src="images/zk_logo.png" alt="Zaynab Khan" class="h-8" /></div>
-    <div class="flex gap-6 text-xs text-gray-500">
-      <a href="#work" class="hover:text-gray-900">Work</a>
-      <a href="#about" class="hover:text-gray-900">About</a>
-      <a href="#contact" class="hover:text-gray-900">Contact</a>
-    </div>
-    <!-- TODO: Link to your resume PDF -->
-    <a href="zaynab_khan_cv.pdf" class="bg-gray-900 text-white text-xs px-4 py-2 rounded-md hover:bg-gray-700 transition-colors">Resume</a>
-  </nav>
+  <nav class="sticky top-0 bg-white/95 backdrop-blur-sm z-10 border-b border-gray-100">
+    <div class="flex items-center justify-between px-8 py-5">
+      <a href="#home" class="nav-link font-semibold text-sm tracking-tight" aria-label="Home">
+        <img src="images/zk_logo.png" alt="Zaynab Khan" class="h-8" />
+      </a>
 
-  <!-- HERO -->
-  <section class="max-w-5xl mx-auto px-6 pt-24 pb-20 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-    <div>
-      <!-- TODO: Replace with your name -->
-      <p class="text-xs text-gray-400 uppercase tracking-widest mb-4">Available for work</p>
-      <h1 class="text-5xl font-bold tracking-tight leading-tight mb-4">
-        Hi, I'm<br/>Zaynab Khan.
-      </h1>
-      <!-- TODO: Replace with your role/specialisation -->
-      <p class="text-gray-500 text-base mb-8 leading-relaxed">
-        I am currently a final year Bsc Computer Science student at QMUL, on plan to graduate in 2027 with a first class.
-      </p>
-      <div class="flex gap-3">
-        <a href="#work" class="bg-gray-900 text-white text-sm px-5 py-2.5 rounded-md hover:bg-gray-700 transition-colors">See my work</a>
-        <a href="#contact" class="border border-gray-200 text-sm px-5 py-2.5 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">Get in touch</a>
+      <!-- Desktop links -->
+      <div class="hidden md:flex gap-6 text-xs text-gray-500">
+        <a href="#home" class="nav-link hover:text-gray-900">Home</a>
+        <a href="#work" class="nav-link hover:text-gray-900">Work</a>
+        <a href="#about" class="nav-link hover:text-gray-900">About</a>
+        <a href="#contact" class="nav-link hover:text-gray-900">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="zaynab_khan_cv.pdf" class="bg-gray-900 text-white text-xs px-4 py-2 rounded-md hover:bg-gray-700 transition-colors">Resume</a>
+
+        <!-- Hamburger (mobile only) -->
+        <button
+          id="menu-toggle"
+          type="button"
+          class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 text-gray-600 hover:text-gray-900"
+          aria-label="Open menu"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <span class="hamburger" aria-hidden="true">
+            <span class="bar bar-top"></span>
+            <span class="bar bar-mid"></span>
+            <span class="bar bar-bot"></span>
+          </span>
+        </button>
       </div>
     </div>
-    <!-- TODO: Replace with your professional photo -->
-    <div class="flex justify-center md:justify-end">
-      <div class="w-72 h-72 rounded-2xl overflow-hidden border border-gray-100 shadow-sm bg-gray-100 flex items-center justify-center">
-        <img
-          src="images/pro_pfp.JPG"
-          alt="Photo of Zaynab Khan (me)"
-          class="w-full h-full object-cover"
-        />
+
+    <!-- Mobile menu (collapses on small screens) -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 px-8 py-2">
+      <a href="#home" class="nav-link block py-3 text-sm text-gray-500 hover:text-gray-900">Home</a>
+      <a href="#work" class="nav-link block py-3 text-sm text-gray-500 hover:text-gray-900">Work</a>
+      <a href="#about" class="nav-link block py-3 text-sm text-gray-500 hover:text-gray-900">About</a>
+      <a href="#contact" class="nav-link block py-3 text-sm text-gray-500 hover:text-gray-900">Contact</a>
+    </div>
+  </nav>
+
+  <main class="flex-1">
+
+  <!-- HOME -->
+  <section id="home" class="page">
+    <div class="max-w-5xl mx-auto px-6 pt-24 pb-20 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="text-xs text-gray-400 uppercase tracking-widest mb-4">Available for work</p>
+        <h1 class="text-5xl font-bold tracking-tight leading-tight mb-4">
+          Hi, I'm<br/>Zaynab Khan.
+        </h1>
+        <p class="text-gray-500 text-base mb-8 leading-relaxed">
+          I am currently a final year Bsc Computer Science student at QMUL, on plan to graduate in 2027 with a first class.
+        </p>
+        <div class="flex gap-3">
+          <a href="#work" class="bg-gray-900 text-white text-sm px-5 py-2.5 rounded-md hover:bg-gray-700 transition-colors">See my work</a>
+          <a href="#contact" class="border border-gray-200 text-sm px-5 py-2.5 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">Get in touch</a>
+        </div>
+      </div>
+      <div class="flex justify-center md:justify-end">
+        <div class="w-72 h-72 rounded-2xl overflow-hidden border border-gray-100 shadow-sm bg-gray-100 flex items-center justify-center">
+          <img
+            src="images/pro_pfp.JPG"
+            alt="Photo of Zaynab Khan (me)"
+            class="w-full h-full object-cover"
+          />
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURED WORK -->
-  <section id="work" class="py-20 px-6 bg-gray-50">
-    <div class="max-w-5xl mx-auto">
+  <!-- WORK -->
+  <section id="work" class="page">
+    <div class="max-w-5xl mx-auto px-6 pt-24 pb-20">
       <p class="text-xs text-gray-400 uppercase tracking-widest mb-3">Selected work</p>
       <h2 class="text-3xl font-bold tracking-tight mb-14">Projects I'm proud of</h2>
 
       <!-- Project 1 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
-        <!-- TODO: Replace with project screenshot or mockup -->
         <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-gray-100">
           <img
             src="images/fdm_consultant_home.png"
@@ -73,32 +129,28 @@
           />
         </div>
         <div>
-          <!-- TODO: Replace with project category/type -->
           <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Web App · 2026</p>
-          <!-- TODO: Replace with project name -->
           <h3 class="text-2xl font-bold tracking-tight mb-3">Full-Stack FDM Consulting Client Project</h3>
-          <!-- TODO: Describe the problem you solved -->
           <p class="text-sm text-gray-500 leading-relaxed mb-4">
             FDM consulting had a problem where timesheets were being unfulfilled or incorrectly filled out by consultants, which was leading to inaccurate billing and project management. I built a web application that streamlined the timesheet submission process, provided real-time feedback to consultants, and integrated with the company's existing project management tools. This resulted in a 30% increase in on-time submissions and improved accuracy of timesheet data.
           </p>
           <div class="flex flex-wrap gap-2 mb-6">
-            <!-- TODO: Replace tags with your actual tech stack -->
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">React</span>
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">TypeScript</span>
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">Figma</span>
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">API</span>
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">Database (Django)</span>
           </div>
-          <!-- TODO: Link to case study or live project -->
-          <a href="consultantFunctionality.mp4" class="text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600">View case study 1→</a>
-          <a href="managerFunctionality.mp4" class="text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600">View case study 2→</a>
+          <div class="flex flex-wrap gap-x-6 gap-y-2">
+            <a href="consultantFunctionality.mp4" class="text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600">View case study 1 →</a>
+            <a href="managerFunctionality.mp4" class="text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600">View case study 2 →</a>
+          </div>
         </div>
       </div>
 
       <!-- Project 2 (reversed layout) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
         <div class="md:order-2">
-          <!-- TODO: Replace with project screenshot or mockup -->
           <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-gray-100">
             <img
               src="images/Eurostar_logo.png"
@@ -108,53 +160,42 @@
           </div>
         </div>
         <div class="md:order-1">
-          <!-- TODO: Replace with project category/type -->
           <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">MYSQL · 2025</p>
-          <!-- TODO: Replace with project name -->
           <h3 class="text-2xl font-bold tracking-tight mb-3">Eurostar Relational Database Architecture & Security Auditing</h3>
-          <!-- TODO: Describe the problem you solved -->
           <p class="text-sm text-gray-500 leading-relaxed mb-4">
             Designed a strongly typed, multi-domain relational database schema implementing cascaded integrity rules to enforce strict data controls and prevent unauthorized state variations.
           </p>
           <div class="flex flex-wrap gap-2 mb-6">
-            <!-- TODO: Replace tags with your actual tech stack -->
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">MySQL</span>
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">Relational Data Modeling</span>
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">Security Controls</span>
           </div>
-          <!-- TODO: Link to case study or live project -->
           <a href="https://github.com/Khan1021/eurostar-database" class="text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600">View script on GitHub →</a>
         </div>
       </div>
 
       <!-- Project 3 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <!-- TODO: Replace with project screenshot or mockup -->
         <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-gray-100">
           <img
             src="images/weatherApp.jpeg"
-            alt="Screenshot of [Project 3 Name]"
+            alt="Screenshot of QMUL Weather App"
             class="w-full h-full object-cover"
           />
         </div>
         <div>
-          <!-- TODO: Replace with project category/type -->
           <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Web/Mobile app · 2026</p>
-          <!-- TODO: Replace with project name -->
           <h3 class="text-2xl font-bold tracking-tight mb-3">Full-Stack QMUL Weather App</h3>
-          <!-- TODO: Describe the problem you solved -->
           <p class="text-sm text-gray-500 leading-relaxed mb-4">
             Collaborated within a 5-person engineering team to design and deploy a modular web application, leveraging Git for version control, code integration, and smooth merge conflict resolution
           </p>
           <div class="flex flex-wrap gap-2 mb-6">
-            <!-- TODO: Replace tags with your actual tech stack -->
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">React</span>
-            <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">Node.js</span>
+            <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">Node.js</span>
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">API Integration</span>
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">JavaScript</span>
             <span class="text-xs bg-white border border-gray-200 text-gray-500 px-2.5 py-1 rounded-full">Git</span>
           </div>
-          <!-- TODO: Link to case study or live project -->
           <a href="Gui-Video.mp4" class="text-sm font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600">View demo →</a>
         </div>
       </div>
@@ -162,12 +203,11 @@
   </section>
 
   <!-- ABOUT -->
-  <section id="about" class="py-20 px-6 max-w-5xl mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+  <section id="about" class="page">
+    <div class="max-w-5xl mx-auto px-6 pt-24 pb-20 grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
       <div>
         <p class="text-xs text-gray-400 uppercase tracking-widest mb-3">About me</p>
         <h2 class="text-3xl font-bold tracking-tight mb-6">A bit about who I am</h2>
-        <!-- TODO: Replace with your bio (2–3 paragraphs) -->
         <p class="text-sm text-gray-500 leading-relaxed mb-4">
           I'm a passionate software engineer with a strong foundation in computer science principles and a keen interest in building impactful digital solutions.
           With experience in both front-end and back-end development, I enjoy tackling complex problems and creating seamless user experiences.
@@ -184,7 +224,6 @@
         <!-- Skills -->
         <p class="text-xs text-gray-400 uppercase tracking-widest mb-3">Skills & tools</p>
         <div class="flex flex-wrap gap-2">
-          <!-- TODO: Replace with your actual skills -->
           <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">Python</span>
           <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">JavaScript</span>
           <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">React</span>
@@ -195,11 +234,10 @@
       </div>
 
       <div class="space-y-6">
-        <!-- TODO: Replace with a second photo (e.g. candid, working, or at an event) -->
         <div class="rounded-2xl overflow-hidden border border-gray-100 shadow-sm bg-gray-100">
           <img
             src="https://placehold.co/480x320/f3f4f6/9ca3af?text=Another+Photo"
-            alt="[Your Name] at work or an event"
+            alt="Zaynab Khan at work or an event"
             class="w-full object-cover"
           />
         </div>
@@ -207,12 +245,10 @@
         <!-- Quick facts -->
         <div class="grid grid-cols-2 gap-4">
           <div class="bg-gray-50 rounded-xl p-5">
-            <!-- TODO: Replace with your years of experience or a meaningful stat -->
             <div class="text-2xl font-bold mb-1">X+</div>
             <div class="text-xs text-gray-400">Years of experience</div>
           </div>
           <div class="bg-gray-50 rounded-xl p-5">
-            <!-- TODO: Replace with number of projects, clients, or another stat -->
             <div class="text-2xl font-bold mb-1">XX</div>
             <div class="text-xs text-gray-400">Projects shipped</div>
           </div>
@@ -222,8 +258,8 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="py-20 px-6 bg-gray-50">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+  <section id="contact" class="page">
+    <div class="max-w-5xl mx-auto px-6 pt-24 pb-20 grid grid-cols-1 md:grid-cols-2 gap-16">
       <div>
         <p class="text-xs text-gray-400 uppercase tracking-widest mb-3">Contact</p>
         <h2 class="text-3xl font-bold tracking-tight mb-4">Let's work together</h2>
@@ -231,17 +267,14 @@
           I'm currently open to new opportunities. Whether you have a project in mind or just want to say hello — my inbox is always open.
         </p>
         <div class="space-y-4">
-          <!-- TODO: Replace with your email -->
-          <a href="mailto:you@example.com" class="flex items-center gap-3 text-sm text-gray-600 hover:text-gray-900 group">
+          <a href="mailto:zaynabkhan982@gmail.com" class="flex items-center gap-3 text-sm text-gray-600 hover:text-gray-900 group">
             <div class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 group-hover:border-gray-400 transition-colors">@</div>
             <span>zaynabkhan982@gmail.com</span>
           </a>
-          <!-- TODO: Replace with your GitHub URL -->
           <a href="https://github.com/khan1021" class="flex items-center gap-3 text-sm text-gray-600 hover:text-gray-900 group">
             <div class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 group-hover:border-gray-400 transition-colors">GH</div>
             <span>github.com/khan1021</span>
           </a>
-          <!-- TODO: Replace with your LinkedIn URL -->
           <a href="https://linkedin.com/in/zaynabkhan2028" class="flex items-center gap-3 text-sm text-gray-600 hover:text-gray-900 group">
             <div class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 group-hover:border-gray-400 transition-colors">in</div>
             <span>linkedin.com/in/zaynabkhan2028</span>
@@ -269,26 +302,81 @@
           <label for="message" class="text-xs text-gray-500 mb-1.5 block">Message</label>
           <textarea id="message" rows="5" placeholder="Tell me about your project…" class="w-full border border-gray-200 rounded-md px-3 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:border-gray-400 transition-colors resize-none"></textarea>
         </div>
-        <!-- TODO: Wire up form submission (e.g. Formspree, Netlify Forms, or your own endpoint) -->
         <button type="submit" class="w-full bg-gray-900 text-white text-sm py-2.5 rounded-md hover:bg-gray-700 transition-colors">Send message</button>
       </form>
     </div>
   </section>
 
+  </main>
+
   <!-- FOOTER -->
   <footer class="border-t border-gray-100 py-8 px-8">
     <div class="max-w-5xl mx-auto flex justify-between items-center">
-      <!-- TODO: Replace with your name -->
-      <div class="font-semibold text-sm">Your Name</div>
+      <div class="font-semibold text-sm">Zaynab Khan</div>
       <div class="flex gap-6 text-xs text-gray-400">
-        <!-- TODO: Add your social links -->
         <a href="https://github.com/khan1021" class="hover:text-gray-700">GitHub</a>
         <a href="https://linkedin.com/in/zaynabkhan2028" class="hover:text-gray-700">LinkedIn</a>
-        <!-- TODO: Replace year with current year -->
         <span>© 2026</span>
       </div>
     </div>
   </footer>
+
+  <script>
+    // Single-page routing: show only the section matching the URL hash.
+    const PAGES = ['home', 'work', 'about', 'contact'];
+    const menu = document.getElementById('mobile-menu');
+    const menuToggle = document.getElementById('menu-toggle');
+
+    function setMenuOpen(open) {
+      menu.classList.toggle('hidden', !open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    function showPage(id) {
+      if (!PAGES.includes(id)) id = 'home';
+
+      PAGES.forEach(function (p) {
+        document.getElementById(p).classList.toggle('is-active', p === id);
+      });
+
+      // Sync active state on every nav link pointing to this page.
+      document.querySelectorAll('.nav-link').forEach(function (link) {
+        const target = (link.getAttribute('href') || '').replace('#', '');
+        link.classList.toggle('is-active', target === id);
+      });
+
+      setMenuOpen(false); // Collapse the mobile menu after navigating.
+      window.scrollTo(0, 0);
+    }
+
+    menuToggle.addEventListener('click', function () {
+      setMenuOpen(menu.classList.contains('hidden'));
+    });
+
+    // Close the menu on any link tap, even when the section is unchanged.
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenuOpen(false);
+    });
+
+    // Close the menu when tapping anywhere outside the nav.
+    document.addEventListener('click', function (e) {
+      if (!menu.classList.contains('hidden') && !e.target.closest('nav')) {
+        setMenuOpen(false);
+      }
+    });
+
+    // Close the menu on Escape.
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenuOpen(false);
+    });
+
+    window.addEventListener('hashchange', function () {
+      showPage(location.hash.replace('#', ''));
+    });
+
+    showPage(location.hash.replace('#', '') || 'home');
+  </script>
 
 </body>
 </html>
