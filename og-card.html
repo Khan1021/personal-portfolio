@@ -2,13 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700;900&display=swap" rel="stylesheet" />
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
     width: 1200px;
     height: 630px;
-    background: #ffffff;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at 75% 40%, rgba(255, 10, 22, 0.22), transparent 52%),
+                linear-gradient(135deg, #0b0b0b 0%, #171717 60%, #141414 100%);
+    font-family: 'Titillium Web', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+  .top-bar {
+    position: absolute;
+    top: 46px;
+    left: 90px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #ff0a16;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 5px 12px;
+    border-radius: 4px;
   }
   .card {
     width: 1200px;
@@ -16,65 +48,70 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 90px;
+    padding: 40px 90px 0;
   }
-  .left { max-width: 620px; }
-  .eyebrow {
-    font-size: 15px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: #9ca3af;
-    margin-bottom: 22px;
-    font-weight: 600;
-  }
+  .left { max-width: 630px; }
   h1 {
-    font-size: 64px;
-    font-weight: 800;
+    font-size: 68px;
+    font-weight: 900;
     letter-spacing: -0.02em;
-    line-height: 1.05;
-    color: #111827;
-    margin-bottom: 24px;
+    line-height: 1.04;
+    color: #ffffff;
+    margin-bottom: 22px;
   }
+  h1 span { color: #ff0a16; }
   p.tagline {
     font-size: 24px;
-    line-height: 1.5;
-    color: #6b7280;
+    line-height: 1.48;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .photo-wrap {
+    position: relative;
+    flex-shrink: 0;
   }
   .photo {
     width: 340px;
     height: 340px;
-    border-radius: 28px;
+    border-radius: 24px;
     overflow: hidden;
-    border: 1px solid #f3f4f6;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
-    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 60px rgba(255, 10, 22, 0.28);
   }
   .photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .logo {
+  .red-pill {
     position: absolute;
-    top: 50px;
-    left: 90px;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #111827;
+    bottom: -14px;
+    left: 20px;
+    background: #ff0a16;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
   }
 </style>
 </head>
 <body>
-  <div class="logo">ZAYNAB KHAN</div>
+  <div class="top-bar">
+    <div class="logo">ZAYNAB KHAN</div>
+    <div class="badge">Available for Work · QMUL CS</div>
+  </div>
   <div class="card">
     <div class="left">
-      <p class="eyebrow">Available for work</p>
-      <h1>Zaynab Khan.</h1>
-      <p class="tagline">Final year BSc Computer Science student at QMUL &mdash; building things end to end.</p>
+      <h1>Hi, I'm<br /><span>Zaynab Khan.</span></h1>
+      <p class="tagline">Final-year BSc Computer Science student at QMUL — building full-stack apps, AI agents, and cloud automation pipelines.</p>
     </div>
-    <div class="photo">
-      <img src="images/pro_pfp.JPG" alt="" />
+    <div class="photo-wrap">
+      <div class="photo">
+        <img src="images/pro_pfp.JPG" alt="Zaynab Khan" />
+      </div>
+      <div class="red-pill">First Class Track · 2027</div>
     </div>
   </div>
 </body>
