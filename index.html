@@ -205,11 +205,46 @@
       transform: translateX(0);
     }
 
-    /* Filter button active state */
-    .filter-btn.is-active {
+    /* Filter & Season tab active states */
+    .filter-btn.is-active,
+    .season-tab.is-active {
       background-color: var(--theme-color);
       border-color: var(--theme-color);
       color: #ffffff;
+    }
+
+    /* Netflix-style muted hover video preview */
+    .hover-preview-video {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .box-item.is-previewing .hover-preview-video {
+      opacity: 1;
+    }
+
+    .box-item.is-previewing .read-icon {
+      opacity: 0 !important;
+    }
+
+    /* Scroll-reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -409,7 +444,7 @@
       </div>
 
       <!-- EXPERIENCE (DARK JEKFLIX EPISODE / TIMELINE CARDS) -->
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 pb-20">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 pb-20 reveal">
         <div class="border-t border-white/10 pt-14">
           <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">Experience</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-8">Where I've Worked</h2>
@@ -476,7 +511,7 @@
       </div>
 
       <!-- EDUCATION & CERTIFICATIONS -->
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 pb-24">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 pb-24 reveal">
         <div class="border-t border-white/10 pt-14">
           <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">Education</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-8">Where I've Studied</h2>
@@ -513,7 +548,29 @@
             </div>
           </div>
 
-          <p class="text-xs uppercase tracking-[0.2em] text-white/50 font-bold mb-4">Certifications</p>
+          <!-- QMUL MODULES (NETFLIX SEASONS STYLE) -->
+          <div class="mt-12 bg-[#1a1a1a] border border-white/10 rounded-xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">QMUL Curriculum</p>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white">University Modules</h3>
+              </div>
+              <div id="season-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Degree years">
+                <button type="button" data-year="year3"
+                  class="season-tab is-active text-xs font-bold uppercase tracking-wider px-4 py-2 rounded border border-white/20 text-white/80 hover:border-[#ff0a16] transition-colors cursor-pointer">Year
+                  3 · Current</button>
+                <button type="button" data-year="year2"
+                  class="season-tab text-xs font-bold uppercase tracking-wider px-4 py-2 rounded border border-white/20 text-white/80 hover:border-[#ff0a16] transition-colors cursor-pointer">Year
+                  2 · Completed</button>
+                <button type="button" data-year="year1"
+                  class="season-tab text-xs font-bold uppercase tracking-wider px-4 py-2 rounded border border-white/20 text-white/80 hover:border-[#ff0a16] transition-colors cursor-pointer">Year
+                  1 · Completed</button>
+              </div>
+            </div>
+            <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <p class="text-xs uppercase tracking-[0.2em] text-white/50 font-bold mt-12 mb-4">Certifications</p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-4 flex items-center gap-3.5">
               <div class="w-10 h-10 rounded bg-white p-1 flex items-center justify-center shrink-0">
@@ -575,6 +632,15 @@
           </div>
         </div>
 
+        <div id="active-skill-bar"
+          class="hidden mb-6 bg-[#1c1c1c] border border-[#ff0a16]/50 rounded-lg px-4 py-3 flex items-center justify-between gap-4">
+          <p class="text-sm text-white/90">Filtering projects by skill: <span id="active-skill-name"
+              class="font-extrabold text-[#ff0a16]"></span></p>
+          <button id="clear-skill-filter" type="button"
+            class="text-xs font-bold uppercase tracking-wider text-white/70 hover:text-white cursor-pointer">Clear
+            ✕</button>
+        </div>
+
         <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
       </div>
     </section>
@@ -605,25 +671,38 @@
             </p>
           </div>
 
-          <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-4">Skills &amp; Tools</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">Skills &amp; Tools</p>
+          <p class="text-xs text-white/45 mb-4">Click any skill to view matching projects</p>
           <p class="text-xs uppercase tracking-wider text-white/50 mb-2">Languages</p>
           <div class="flex flex-wrap gap-2 mb-6">
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">Python</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">JavaScript</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">TypeScript</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">Java</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">SQL</span>
+            <button type="button" data-skill="Python"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Python</button>
+            <button type="button" data-skill="JavaScript"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">JavaScript</button>
+            <button type="button" data-skill="TypeScript"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">TypeScript</button>
+            <button type="button" data-skill="Java"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Java</button>
+            <button type="button" data-skill="MySQL"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">SQL</button>
           </div>
 
           <p class="text-xs uppercase tracking-wider text-white/50 mb-2">Frameworks &amp; Tools</p>
           <div class="flex flex-wrap gap-2">
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">React</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">Node.js</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">Azure</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">Pandas</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">Matplotlib</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">Git</span>
-            <span class="jekflix-tag text-xs font-semibold px-3.5 py-1">Figma</span>
+            <button type="button" data-skill="React"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">React</button>
+            <button type="button" data-skill="Node.js"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Node.js</button>
+            <button type="button" data-skill="Azure"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Azure</button>
+            <button type="button" data-skill="Pandas"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Pandas</button>
+            <button type="button" data-skill="Matplotlib"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Matplotlib</button>
+            <button type="button" data-skill="Git"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Git</button>
+            <button type="button" data-skill="Figma"
+              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Figma</button>
           </div>
         </div>
 
@@ -861,8 +940,90 @@
       }
     ];
 
-    // ==================== RENDER JEKFLIX CARDS ====================
+    // ==================== QMUL MODULES (NETFLIX SEASONS) ====================
+    const MODULES_BY_YEAR = {
+      year3: [
+        {
+          code: 'Semesters 5 & 6 · 30 Credits · Year-Long Capstone',
+          name: 'Final Year Project: "Teaching a Humanoid to Move by Watching Human Videos"',
+          focus: 'Building an end-to-end video-to-robot pipeline: extracting 3D human motion from ordinary video (GVHMR/WHAM, SMPL), retargeting to a simulated Unitree G1/H1 humanoid (GMR), cleaning jitter, foot sliding, and ground penetration, and training a PPO tracking policy with a DeepMimic-style reward in MuJoCo (PyTorch, Stable-Baselines3/LocoMuJoCo). Planned experiments compare tracking error and fall rate on raw vs. cleaned motion with failure analysis across pose estimation, retargeting, and balance — targeting at least 3 stable physics-simulated motions.',
+          tags: ['Python', 'PyTorch', 'MuJoCo', 'PPO / RL', 'Robotics'],
+          status: 'In Progress',
+          featured: true,
+          projectId: null
+        },
+        { code: 'Semester 5', name: 'Data Mining', status: 'In Progress', projectId: null },
+        { code: 'Semester 5', name: 'Web Programming', status: 'In Progress', projectId: null },
+        { code: 'Semester 5', name: 'Further Object-Oriented Programming', status: 'In Progress', projectId: null },
+        { code: 'Semester 6', name: 'Distributed Systems', status: 'In Progress', projectId: null },
+        { code: 'Semester 6', name: 'Bayesian Decision and Risk Analysis', status: 'In Progress', projectId: null },
+        { code: 'Semester 6', name: 'Neural Networks and Deep Learning', status: 'In Progress', projectId: null }
+      ],
+      year2: [
+        { code: 'Semester 3', name: 'Software Engineering', projectId: null },
+        { code: 'Semester 3', name: 'Probability and Matrices', projectId: null },
+        { code: 'Semester 3', name: 'Database Systems', projectId: 'eurostar' },
+        { code: 'Semester 3', name: 'Algorithms and Data Structures', projectId: null },
+        { code: 'Semester 4', name: 'Software Engineering Project', projectId: 'fdm' },
+        { code: 'Semester 4', name: 'Operating Systems', projectId: null },
+        { code: 'Semester 4', name: 'Graphical User Interfaces', projectId: 'weather' },
+        { code: 'Semester 4', name: 'Internet Protocols and Applications', projectId: null }
+      ],
+      year1: [
+        { code: 'Semester 1', name: 'Procedural Programming', projectId: null },
+        { code: 'Semester 1', name: 'Computer Systems and Networks', projectId: null },
+        { code: 'Semester 1', name: 'Logic and Discrete Structures', projectId: null },
+        { code: 'Semester 1', name: 'Professional and Research Practice', projectId: null },
+        { code: 'Semester 2', name: 'Object-Oriented Programming', projectId: 'horse-sim' },
+        { code: 'Semester 2', name: 'Fundamentals of Web Technology', projectId: null },
+        { code: 'Semester 2', name: 'Foundations of Security and Artificial Intelligence', projectId: null },
+        { code: 'Semester 2', name: 'Automata and Formal Languages', projectId: null }
+      ]
+    };
+
+    function renderModules(yearKey = 'year3') {
+      const grid = document.getElementById('modules-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      (MODULES_BY_YEAR[yearKey] || []).forEach(mod => {
+        const linked = mod.projectId ? PROJECTS.find(p => p.id === mod.projectId) : null;
+        const card = document.createElement('div');
+        card.className = mod.featured
+          ? 'md:col-span-2 bg-gradient-to-r from-[#ff0a16]/15 via-[#141414] to-[#141414] border border-[#ff0a16]/50 rounded-lg p-5 flex flex-col justify-between'
+          : 'bg-[#141414] border border-white/10 hover:border-[#ff0a16]/50 rounded-lg p-4 flex flex-col justify-between transition-colors';
+        const statusBadge = mod.status
+          ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${mod.status === 'In Progress' ? 'bg-[#ff0a16]/20 text-[#ff0a16] border border-[#ff0a16]/40' : 'bg-white/5 text-white/60 border border-white/15'}">${mod.status}</span>`
+          : '';
+        card.innerHTML = `
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#ff0a16]">${mod.code}</span>
+              ${statusBadge}
+            </div>
+            <h4 class="${mod.featured ? 'text-lg sm:text-xl' : 'text-base'} font-bold text-white leading-snug">${mod.name}</h4>
+            ${mod.focus ? `<p class="text-xs sm:text-sm text-white/75 leading-relaxed mt-2">${mod.focus}</p>` : ''}
+            ${mod.tags ? `<div class="flex flex-wrap gap-1.5 mt-3">${mod.tags.map(t => `<span class="jekflix-tag text-[11px] px-2.5 py-0.5">${t}</span>`).join('')}</div>` : ''}
+          </div>
+          ${linked ? `<button type="button" class="module-project-btn mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ff0a16] hover:text-white transition-colors cursor-pointer self-start">▶ View Project: ${linked.title.split(' ').slice(0, 3).join(' ')}</button>` : ''}
+        `;
+        if (linked) {
+          card.querySelector('.module-project-btn').addEventListener('click', () => openProjectModal(linked));
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.season-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        renderModules(tab.getAttribute('data-year'));
+      });
+    });
+
+    // ==================== RENDER JEKFLIX CARDS (WITH HOVER VIDEO PREVIEW) ====================
     function createProjectCard(project) {
+      const hasPreviewVideo = project.videos && project.videos.length > 0;
       const card = document.createElement('article');
       card.className = 'box-item rounded-lg overflow-hidden flex flex-col cursor-pointer';
       card.setAttribute('data-project-id', project.id);
@@ -873,8 +1034,9 @@
         </div>
         <div class="relative aspect-video overflow-hidden bg-black">
           <img src="${project.image}" alt="${project.title}" class="cover-img w-full h-full ${project.imageFit}" />
-          <span class="new-post-tag absolute bottom-2 left-0 bg-[#ff0a16] text-white text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 transition-colors">
-            ${project.badge}
+          ${hasPreviewVideo ? `<video class="hover-preview-video absolute inset-0 w-full h-full object-cover" src="${project.videos[0].src}" muted loop playsinline preload="none"></video>` : ''}
+          <span class="new-post-tag absolute bottom-2 left-0 z-10 bg-[#ff0a16] text-white text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 transition-colors">
+            ${hasPreviewVideo ? '▶ ' + project.badge : project.badge}
           </span>
           <div class="read-icon absolute inset-0 flex items-center justify-center bg-black/35">
             <div class="w-16 h-16 rounded-full bg-black/75 border-2 border-white flex items-center justify-center text-[#ff0a16] shadow-xl">
@@ -888,15 +1050,65 @@
           <h3 class="text-xl font-extrabold text-white leading-snug mb-2">${project.title}</h3>
           <p class="text-sm text-white/70 leading-relaxed mb-4 flex-1">${project.summary}</p>
           <div class="flex flex-wrap gap-1.5">
-            ${project.tags.slice(0, 4).map(t => `<span class="jekflix-tag text-[11px] px-2.5 py-0.5">${t}</span>`).join('')}
+            ${project.tags.slice(0, 4).map(t => `<span data-skill="${t}" class="skill-filter-pill jekflix-tag text-[11px] px-2.5 py-0.5">${t}</span>`).join('')}
           </div>
         </div>
       `;
-      card.addEventListener('click', () => openProjectModal(project));
+
+      if (hasPreviewVideo) {
+        const vid = card.querySelector('.hover-preview-video');
+        card.addEventListener('mouseenter', () => {
+          card.classList.add('is-previewing');
+          vid.play().catch(() => { });
+        });
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('is-previewing');
+          vid.pause();
+          vid.currentTime = 0;
+        });
+      }
+
+      card.addEventListener('click', (e) => {
+        const pill = e.target.closest('.skill-filter-pill');
+        if (pill) {
+          e.stopPropagation();
+          filterBySkill(pill.getAttribute('data-skill'));
+          return;
+        }
+        openProjectModal(project);
+      });
       return card;
     }
 
-    function renderGrids(filter = 'all') {
+    let activeSkillFilter = null;
+
+    function filterBySkill(skill) {
+      activeSkillFilter = skill;
+      const bar = document.getElementById('active-skill-bar');
+      const nameEl = document.getElementById('active-skill-name');
+      if (skill) {
+        nameEl.textContent = skill;
+        bar.classList.remove('hidden');
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
+      } else {
+        bar.classList.add('hidden');
+        document.querySelector('.filter-btn[data-filter="all"]')?.classList.add('is-active');
+      }
+      renderGrids('all', skill);
+      if (location.hash !== '#work') {
+        history.pushState(null, '', '#work');
+        showPage('work');
+      }
+    }
+
+    document.getElementById('clear-skill-filter')?.addEventListener('click', () => filterBySkill(null));
+
+    document.addEventListener('click', (e) => {
+      const pill = e.target.closest('button.skill-filter-pill');
+      if (pill) filterBySkill(pill.getAttribute('data-skill'));
+    });
+
+    function renderGrids(filter = 'all', skill = null) {
       const featuredGrid = document.getElementById('featured-grid');
       if (featuredGrid && featuredGrid.children.length === 0) {
         PROJECTS.slice(0, 3).forEach(p => featuredGrid.appendChild(createProjectCard(p)));
@@ -904,7 +1116,21 @@
       const workGrid = document.getElementById('work-grid');
       if (workGrid) {
         workGrid.innerHTML = '';
-        const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+        let list = PROJECTS;
+        if (skill) {
+          const s = skill.toLowerCase();
+          list = PROJECTS.filter(p =>
+            p.tags.some(t => t.toLowerCase().includes(s)) ||
+            p.category.toLowerCase().includes(s) ||
+            p.description.toLowerCase().includes(s)
+          );
+        } else if (filter !== 'all') {
+          list = PROJECTS.filter(p => p.category === filter);
+        }
+        if (list.length === 0) {
+          workGrid.innerHTML = `<p class="text-sm text-white/60 col-span-full">No projects matched "${skill}". <button type="button" onclick="filterBySkill(null)" class="text-[#ff0a16] underline ml-1 cursor-pointer">Show all projects</button></p>`;
+          return;
+        }
         list.forEach(p => workGrid.appendChild(createProjectCard(p)));
       }
     }
@@ -972,6 +1198,8 @@
     // ==================== CATEGORY FILTERS ====================
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        activeSkillFilter = null;
+        document.getElementById('active-skill-bar')?.classList.add('hidden');
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         renderGrids(btn.getAttribute('data-filter'));
@@ -1084,7 +1312,19 @@
 
     window.addEventListener('hashchange', () => showPage(location.hash.replace('#', '')));
 
+    // ==================== SCROLL REVEAL ====================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
     renderGrids();
+    renderModules('year3');
     showPage(location.hash.replace('#', '') || 'home');
 
     // ==================== FORMSPREE CONTACT FORM ====================
