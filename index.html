@@ -297,7 +297,7 @@
           </svg>
         </button>
 
-        <a href="zaynab_khan_cv.pdf"
+        <a href="zaynab_khan_cv.pdf" data-open-resume
           class="bg-[#ff0a16] hover:bg-[#e50914] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-4 py-2 rounded transition-colors">
           Resume
         </a>
@@ -342,7 +342,7 @@
 
       <p class="text-[11px] uppercase tracking-widest text-white/40 mt-8 mb-3 font-semibold">Links</p>
       <ul class="space-y-1 text-sm text-white/70">
-        <li><a href="zaynab_khan_cv.pdf" class="block px-3 py-2 rounded hover:bg-white/5 hover:text-white">Download CV
+        <li><a href="zaynab_khan_cv.pdf" data-open-resume class="block px-3 py-2 rounded hover:bg-white/5 hover:text-white">View / Download CV
             (PDF)</a></li>
         <li><a href="https://github.com/khan1021" target="_blank" rel="noopener"
             class="block px-3 py-2 rounded hover:bg-white/5 hover:text-white">GitHub — @khan1021</a></li>
@@ -747,6 +747,31 @@
               <div class="text-xs uppercase tracking-wider text-white/60 font-semibold">Languages &amp; Tools</div>
             </div>
           </div>
+
+          <!-- LIVE GITHUB STATS & RECENT REPOS -->
+          <div class="bg-[#1c1c1c] border border-white/10 rounded-xl p-5">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <p class="text-xs uppercase tracking-[0.18em] text-[#ff0a16] font-bold">GitHub · @khan1021</p>
+              </div>
+              <a href="https://github.com/khan1021" target="_blank" rel="noopener" class="text-xs font-bold text-white/60 hover:text-white transition-colors">Profile →</a>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="bg-[#141414] border border-white/10 rounded-lg p-3">
+                <div id="gh-repos-count" class="text-xl font-black text-white">—</div>
+                <div class="text-[11px] uppercase tracking-wider text-white/50">Public Repos</div>
+              </div>
+              <div class="bg-[#141414] border border-white/10 rounded-lg p-3">
+                <div id="gh-since-year" class="text-xl font-black text-white">—</div>
+                <div class="text-[11px] uppercase tracking-wider text-white/50">Active Since</div>
+              </div>
+            </div>
+            <p class="text-[11px] uppercase tracking-wider text-white/45 font-semibold mb-2">Recently Updated</p>
+            <div id="gh-recent-repos" class="space-y-2 text-xs text-white/70">
+              <p class="text-white/45">Loading repositories…</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -763,13 +788,19 @@
           </p>
 
           <div class="space-y-4">
-            <a href="mailto:zaynabkhan982@gmail.com"
-              class="flex items-center gap-3.5 text-sm text-white/80 hover:text-white group">
-              <div
-                class="w-10 h-10 rounded-full bg-[#1c1c1c] border border-white/15 group-hover:border-[#ff0a16] group-hover:text-[#ff0a16] flex items-center justify-center font-bold transition-colors">
-                @</div>
-              <span>zaynabkhan982@gmail.com</span>
-            </a>
+            <div class="flex items-center gap-3 flex-wrap">
+              <a href="mailto:zaynabkhan982@gmail.com"
+                class="flex items-center gap-3.5 text-sm text-white/80 hover:text-white group">
+                <div
+                  class="w-10 h-10 rounded-full bg-[#1c1c1c] border border-white/15 group-hover:border-[#ff0a16] group-hover:text-[#ff0a16] flex items-center justify-center font-bold transition-colors">
+                  @</div>
+                <span>zaynabkhan982@gmail.com</span>
+              </a>
+              <button id="copy-email-btn" type="button"
+                class="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded bg-[#1c1c1c] border border-white/15 hover:border-[#ff0a16] text-white/80 hover:text-white transition-colors cursor-pointer">
+                Copy
+              </button>
+            </div>
             <a href="https://github.com/khan1021" target="_blank" rel="noopener"
               class="flex items-center gap-3.5 text-sm text-white/80 hover:text-white group">
               <div
@@ -850,10 +881,40 @@
           <span id="modal-year" class="text-xs font-semibold text-white/60"></span>
         </div>
         <h3 id="modal-title" class="text-2xl sm:text-3xl font-black text-white mb-4"></h3>
+        <div id="modal-highlights" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5"></div>
         <p id="modal-desc" class="text-sm sm:text-base text-white/80 leading-relaxed mb-6"></p>
         <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
         <div id="modal-actions" class="flex flex-wrap gap-3"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- IN-PAGE RESUME PREVIEW MODAL -->
+  <div id="resume-modal"
+    class="fixed inset-0 bg-black/88 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div class="relative w-full max-w-4xl h-[86vh] bg-[#181818] border border-white/15 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+      <div class="px-5 py-3.5 bg-[#111111] border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#ff0a16]"></span>
+          <span class="text-sm font-extrabold uppercase tracking-wider text-white">Zaynab Khan — CV</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="zaynab_khan_cv.pdf" download="Zaynab_Khan_CV.pdf"
+            class="bg-[#ff0a16] hover:bg-[#e50914] text-white text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded transition-colors">
+            Download PDF
+          </a>
+          <a href="zaynab_khan_cv.pdf" target="_blank" rel="noopener"
+            class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded transition-colors hidden sm:inline-block">
+            New Tab ↗
+          </a>
+          <button id="resume-close" type="button"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#ff0a16] text-white flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Close resume preview">
+            ✕
+          </button>
+        </div>
+      </div>
+      <iframe id="resume-frame" title="Zaynab Khan CV Preview" class="w-full flex-1 bg-[#222222]" src="about:blank"></iframe>
     </div>
   </div>
 
@@ -869,7 +930,7 @@
           class="hover:text-[#ff0a16] transition-colors">GitHub</a>
         <a href="https://linkedin.com/in/zaynabkhan2028" target="_blank" rel="noopener"
           class="hover:text-[#ff0a16] transition-colors">LinkedIn</a>
-        <a href="zaynab_khan_cv.pdf" class="hover:text-[#ff0a16] transition-colors">Resume</a>
+        <a href="zaynab_khan_cv.pdf" data-open-resume class="hover:text-[#ff0a16] transition-colors">Resume</a>
       </div>
     </div>
   </footer>
@@ -886,6 +947,11 @@
         image: 'images/fdm_consultant_home.png',
         imageFit: 'object-cover',
         summary: 'Centralized multi-role timesheet approval workflow connecting consultants, managers, payroll, and billing with live status visibility.',
+        highlights: {
+          role: 'Full-Stack Developer (React, TypeScript, Django)',
+          challenge: 'Eliminating silent timesheet rejection drops across 4 handoffs & aligning client stakeholders.',
+          outcome: 'Unified live status tracking so managerial rejections resurface immediately for resubmission.'
+        },
         description: "Timesheets passed through four handoffs — consultant to manager to payroll to billing to payment — and any one of them could silently break: a manager's rejection might never reach the consultant, or a billing error would surface only after payroll had already signed off. I built a single app that gave every actor the same live view of a timesheet's status, so a rejection anywhere in the chain immediately notified the right person and let the consultant resubmit without starting over. The harder part wasn't the code — it was convincing the client, across weekly demos, that centralizing the workflow would actually cut down errors rather than just relocate them. Now, managerial rejections that would otherwise be lost are resurfaced immediately for the consultants.",
         tags: ['React', 'TypeScript', 'Figma', 'API', 'Database (Django)'],
         videos: [
@@ -903,6 +969,11 @@
         image: 'images/Eurostar_logo.png',
         imageFit: 'object-contain bg-white p-6',
         summary: 'Query-driven relational schema with seeded analytics datasets and strict cascading integrity rules across bookings, tickets, and staff.',
+        highlights: {
+          role: 'Database Designer & Auditor (MySQL)',
+          challenge: 'Designing backwards from business analytics queries while avoiding null aggregate results.',
+          outcome: 'Seeded ~20 rows/table with cascading integrity across bookings, tickets, and staff.'
+        },
         description: "This was built against a fixed brief: a defined set of actors and a list of analytics queries the business wanted the database to answer, so the schema had to be designed backwards from those queries rather than normalized in the abstract. The hardest call was how much sample data to seed per table — too little and aggregate queries would return nulls for trains or days with no recorded activity, so I settled on roughly 20 rows per table to keep results consistent. Cascading integrity rules handle the edge case that mattered most: if a passenger cancels or a train is withdrawn, every reference to it across bookings, tickets, and staff assignments is automatically removed too, so nothing in the database still points to a train or passenger that no longer exists.",
         tags: ['MySQL', 'Relational Data Modeling', 'Security Controls'],
         videos: [],
@@ -917,6 +988,11 @@
         image: 'images/weatherApp.jpeg',
         imageFit: 'object-cover',
         summary: 'Responsive weather web/mobile app featuring an expanded telemetry view, moon phase details, and live threshold hazard alerts.',
+        highlights: {
+          role: 'Frontend Developer & Git Maintainer (React, Node.js)',
+          challenge: 'Responsive UI consistency, live hazard threshold alerts, and resolving team Git conflicts.',
+          outcome: 'Shipped expanded telemetry view (moon phase, feels-like) with automated weather warnings.'
+        },
         description: 'I built several of the homepage components and owned the expanded "large model" weather view — the one showing details like moon phase and how the temperature actually feels, not just the raw reading. Beyond that, I handled the responsive layer (media queries) and general UI consistency across the app, and did a fair share of the team\'s git housekeeping: merging branches and resolving conflicts, including one case where the shared repo stopped picking up teammates\' pushes and I had to track down why. The hazard system pulls live thresholds from the weather API — wind speed, precipitation, temperature — and surfaces a warning icon when any of them cross a set limit.',
         tags: ['React', 'Node.js', 'API Integration', 'JavaScript', 'Git'],
         videos: [{ label: 'Watch App Demo', src: 'Gui-Video.mp4' }],
@@ -931,6 +1007,11 @@
         image: 'images/groq.png',
         imageFit: 'object-contain bg-white p-6',
         summary: 'Text-only autonomous LLM agent navigating a 5×5 obstacle grid step-by-step with resilient regex action extraction.',
+        highlights: {
+          role: 'AI Systems Builder (Python, OpenAI & Groq SDKs)',
+          challenge: 'Handling inconsistent LLM output formatting when strict bracketed moves are required.',
+          outcome: 'Regex move parser with safe fallback enabling reliable step-by-step GridWorld navigation.'
+        },
         description: "This is an experiment in giving an LLM real agency instead of a chat window: the model navigates a 5x5 grid to a target square using nothing but a text description of its own coordinates, the target, and which directions are currently blocked — there's no hardcoded pathfinding, it has to reason its way there one move at a time. The real problem was that LLMs don't reliably follow instructions to the letter: even with a strict prompt demanding exactly one bracketed command, it would sometimes wrap that in extra explanation. A regex pulls the actual move out of whatever the model returns, with a safe fallback if nothing matches, so a messy reply never crashes the run.",
         tags: ['Python', 'OpenAI SDK', 'Groq SDK', 'Virtual Environments'],
         videos: [],
@@ -945,6 +1026,11 @@
         image: 'images/msa.png',
         imageFit: 'object-contain bg-white p-6',
         summary: 'Scheduled Azure Functions pipeline ingesting live stock prices every 60 seconds into Azure Blob Storage via RapidAPI.',
+        highlights: {
+          role: 'Data Engineering Intern (Elastacloud)',
+          challenge: 'Consuming a live external API on a reliable schedule and storing time-series snapshots.',
+          outcome: 'Automated 60-second Azure Functions ingestion pipeline into Blob Storage.'
+        },
         description: "Built during my Data Engineering internship at Elastacloud, this was my first hands-on project with Azure — Blob Storage, Function Apps, scheduled triggers — and with consuming a live external API rather than a toy dataset. It pulls stock prices every 60 seconds; hourly would have missed meaningful price movement, but anything faster felt unnecessary for the kind of trend data this was meant to capture. The project was less about solving a hard problem and more about learning the Azure and API-integration fundamentals that fed into the automation work I did later in the internship.",
         tags: ['Python', 'Azure Functions', 'RapidAPI', 'Data Engineering'],
         videos: [],
@@ -959,6 +1045,11 @@
         image: 'images/horse_menu.png',
         imageFit: 'object-cover',
         summary: 'Object-oriented Java Swing racing simulator with probabilistic confidence mechanics and dynamic weather track physics.',
+        highlights: {
+          role: 'Java Developer (Java Swing, OOP)',
+          challenge: 'Probabilistic weather/confidence physics and bounding horse movement cleanly at the finish line.',
+          outcome: 'Interactive GUI simulator supporting dry, muddy, and icy track dynamics.'
+        },
         description: "This was my first project using Java Swing, so a good chunk of the work was just learning what a component was and how to lay one out. Each horse moves probabilistically rather than on a fixed schedule: every tick, whether it advances depends on its confidence value multiplied by the current weather's speed modifier, so a low-confidence horse on an icy track is far less likely to move that turn — muddy, dry, and icy conditions each shift speed, fall risk, and confidence differently. The genuinely tricky part was the finish line: distance was tracked as a simple counter with no upper bound, so early versions had horses sailing straight off the screen instead of stopping at the line, and getting that boundary right took more iteration than anything else in the project.",
         tags: ['Java', 'Swing', 'Object-Oriented Programming'],
         videos: [],
@@ -1167,6 +1258,7 @@
     const modalCategory = document.getElementById('modal-category');
     const modalYear = document.getElementById('modal-year');
     const modalTitle = document.getElementById('modal-title');
+    const modalHighlights = document.getElementById('modal-highlights');
     const modalDesc = document.getElementById('modal-desc');
     const modalTags = document.getElementById('modal-tags');
     const modalActions = document.getElementById('modal-actions');
@@ -1184,6 +1276,20 @@
       modalCategory.textContent = project.category;
       modalYear.textContent = project.year;
       modalTitle.textContent = project.title;
+      modalHighlights.innerHTML = project.highlights ? `
+        <div class="bg-[#141414] border border-white/10 rounded-lg p-3">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#ff0a16] mb-1">Role</p>
+          <p class="text-xs text-white/85 leading-relaxed">${project.highlights.role}</p>
+        </div>
+        <div class="bg-[#141414] border border-white/10 rounded-lg p-3">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#ff0a16] mb-1">Challenge</p>
+          <p class="text-xs text-white/85 leading-relaxed">${project.highlights.challenge}</p>
+        </div>
+        <div class="bg-[#141414] border border-white/10 rounded-lg p-3">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#ff0a16] mb-1">Outcome</p>
+          <p class="text-xs text-white/85 leading-relaxed">${project.highlights.outcome}</p>
+        </div>
+      ` : '';
       modalDesc.textContent = project.description;
       modalTags.innerHTML = project.tags.map(t => `<span class="jekflix-tag text-xs px-3 py-0.5">${t}</span>`).join('');
 
@@ -1336,8 +1442,86 @@
         setDrawerOpen(false);
         closeSearch();
         closeProjectModal();
+        closeResumeModal();
       }
     });
+
+    // ==================== RESUME PREVIEW MODAL ====================
+    const resumeModal = document.getElementById('resume-modal');
+    const resumeFrame = document.getElementById('resume-frame');
+
+    function openResumeModal() {
+      if (resumeFrame.getAttribute('src') === 'about:blank') {
+        resumeFrame.setAttribute('src', 'zaynab_khan_cv.pdf');
+      }
+      resumeModal.classList.remove('hidden');
+      resumeModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      setDrawerOpen(false);
+    }
+
+    function closeResumeModal() {
+      if (!resumeModal) return;
+      resumeModal.classList.add('hidden');
+      resumeModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-resume]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        openResumeModal();
+      });
+    });
+    document.getElementById('resume-close')?.addEventListener('click', closeResumeModal);
+    resumeModal?.addEventListener('click', (e) => { if (e.target === resumeModal) closeResumeModal(); });
+
+    // ==================== ONE-CLICK COPY EMAIL ====================
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('zaynabkhan982@gmail.com').then(() => {
+          copyEmailBtn.textContent = '✓ Copied!';
+          copyEmailBtn.classList.add('border-emerald-400', 'text-emerald-400');
+          setTimeout(() => {
+            copyEmailBtn.textContent = 'Copy';
+            copyEmailBtn.classList.remove('border-emerald-400', 'text-emerald-400');
+          }, 2000);
+        }).catch(() => {});
+      });
+    }
+
+    // ==================== LIVE GITHUB STATS ====================
+    (function loadGitHubStats() {
+      const reposEl = document.getElementById('gh-repos-count');
+      const sinceEl = document.getElementById('gh-since-year');
+      const listEl = document.getElementById('gh-recent-repos');
+      if (!reposEl || !listEl) return;
+
+      Promise.all([
+        fetch('https://api.github.com/users/khan1021').then(r => r.ok ? r.json() : null),
+        fetch('https://api.github.com/users/khan1021/repos?sort=updated&per_page=3').then(r => r.ok ? r.json() : null)
+      ]).then(([user, repos]) => {
+        if (user) {
+          reposEl.textContent = user.public_repos ?? '—';
+          sinceEl.textContent = user.created_at ? new Date(user.created_at).getFullYear() : '—';
+        }
+        if (Array.isArray(repos) && repos.length > 0) {
+          listEl.innerHTML = repos.map(r => `
+            <a href="${r.html_url}" target="_blank" rel="noopener"
+              class="flex items-center justify-between gap-2 bg-[#141414] border border-white/10 hover:border-[#ff0a16]/60 rounded px-3 py-2 transition-colors">
+              <span class="font-bold text-white truncate">${r.name}</span>
+              <span class="text-[11px] text-white/50 shrink-0">${r.language || 'Code'}</span>
+            </a>
+          `).join('');
+        } else {
+          listEl.innerHTML = '<a href="https://github.com/khan1021" target="_blank" rel="noopener" class="text-[#ff0a16] hover:underline">View repositories on GitHub →</a>';
+        }
+      }).catch(() => {
+        listEl.innerHTML = '<a href="https://github.com/khan1021" target="_blank" rel="noopener" class="text-[#ff0a16] hover:underline">View repositories on GitHub →</a>';
+      });
+    })();
 
     window.addEventListener('hashchange', () => showPage(location.hash.replace('#', '')));
 
