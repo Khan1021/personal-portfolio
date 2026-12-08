@@ -68,6 +68,7 @@
     /* Single-page transitions */
     .page {
       display: none;
+      scroll-margin-top: 64px;
     }
 
     .page.is-active {
@@ -280,6 +281,7 @@
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider text-white/70">
         <a href="#home" class="nav-link hover:text-white transition-colors">Home</a>
         <a href="#work" class="nav-link hover:text-white transition-colors">Work</a>
+        <a href="#education" class="nav-link hover:text-white transition-colors">Education</a>
         <a href="#about" class="nav-link hover:text-white transition-colors">About</a>
         <a href="#contact" class="nav-link hover:text-white transition-colors">Contact</a>
       </nav>
@@ -327,6 +329,9 @@
         <li><a href="#work"
             class="drawer-link block px-3 py-2.5 rounded text-white/85 hover:bg-[#ff0a16] hover:text-white transition-colors">Projects
             &amp; Work</a></li>
+        <li><a href="#education"
+            class="drawer-link block px-3 py-2.5 rounded text-white/85 hover:bg-[#ff0a16] hover:text-white transition-colors">Education
+            &amp; Modules</a></li>
         <li><a href="#about"
             class="drawer-link block px-3 py-2.5 rounded text-white/85 hover:bg-[#ff0a16] hover:text-white transition-colors">About
             Me</a></li>
@@ -510,101 +515,122 @@
         </div>
       </div>
 
-      <!-- EDUCATION & CERTIFICATIONS -->
+      <!-- EDUCATION QUICK LINK BANNER -->
       <div class="max-w-7xl mx-auto px-6 sm:px-10 pb-24 reveal">
-        <div class="border-t border-white/10 pt-14">
-          <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">Education</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-8">Where I've Studied</h2>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            <!-- QMUL -->
-            <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-6 flex items-start gap-4">
-              <div class="w-14 h-14 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0">
-                <img src="images/qmul.png" alt="QMUL logo" class="h-full w-full object-contain" />
-              </div>
-              <div class="flex-1">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-lg font-bold text-white">BSc Computer Science</h3>
-                  <span class="text-xs font-bold text-[#ff0a16]">2024 – 2027</span>
-                </div>
-                <p class="text-sm text-white/60">Queen Mary University of London · London</p>
-                <p class="text-sm text-white/80 mt-2">Expected classification: First Class Honours.</p>
-              </div>
+        <div class="border-t border-white/10 pt-12">
+          <a href="#education"
+            class="group bg-[#1c1c1c] border border-white/10 hover:border-[#ff0a16]/60 rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">Education &amp; QMUL
+                Curriculum</p>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">BSc Computer Science · First Class Honours Track
+              </h3>
+              <p class="text-sm text-white/65 mt-1">Explore my Year 1–3 QMUL modules, Final Year Humanoid Project,
+                A-Levels, and certifications.</p>
             </div>
+            <span
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#ff0a16] group-hover:bg-[#e50914] px-5 py-3 rounded transition-colors shrink-0 self-start sm:self-center">
+              View Education →
+            </span>
+          </a>
+        </div>
+      </div>
 
-            <!-- Luton Sixth Form -->
-            <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-6 flex items-start gap-4">
-              <div class="w-14 h-14 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0">
-                <img src="images/lsfc.jpg" alt="Luton Sixth Form College logo" class="h-full w-full object-contain" />
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section id="education" class="page">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 pt-12 pb-24">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">Education</p>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-10">Where I've Studied</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <!-- QMUL -->
+          <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-6 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0">
+              <img src="images/qmul.png" alt="QMUL logo" class="h-full w-full object-contain" />
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">BSc Computer Science</h3>
+                <span class="text-xs font-bold text-[#ff0a16]">2024 – 2027</span>
               </div>
-              <div class="flex-1">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="text-lg font-bold text-white">A-Levels</h3>
-                  <span class="text-xs font-bold text-[#ff0a16]">2021 – 2023</span>
-                </div>
-                <p class="text-sm text-white/60">Luton Sixth Form College · Luton, Bedfordshire</p>
-                <p class="text-sm text-white/80 mt-2">Maths (A) · Economics (A) · Religious Studies (A)</p>
-              </div>
+              <p class="text-sm text-white/60">Queen Mary University of London · London</p>
+              <p class="text-sm text-white/80 mt-2">Expected classification: First Class Honours.</p>
             </div>
           </div>
 
-          <!-- QMUL MODULES (NETFLIX SEASONS STYLE) -->
-          <div class="mt-12 bg-[#1a1a1a] border border-white/10 rounded-xl p-6 sm:p-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-              <div>
-                <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">QMUL Curriculum</p>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-white">University Modules</h3>
-              </div>
-              <div id="season-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Degree years">
-                <button type="button" data-year="year3"
-                  class="season-tab is-active text-xs font-bold uppercase tracking-wider px-4 py-2 rounded border border-white/20 text-white/80 hover:border-[#ff0a16] transition-colors cursor-pointer">Year
-                  3 · Current</button>
-                <button type="button" data-year="year2"
-                  class="season-tab text-xs font-bold uppercase tracking-wider px-4 py-2 rounded border border-white/20 text-white/80 hover:border-[#ff0a16] transition-colors cursor-pointer">Year
-                  2 · Completed</button>
-                <button type="button" data-year="year1"
-                  class="season-tab text-xs font-bold uppercase tracking-wider px-4 py-2 rounded border border-white/20 text-white/80 hover:border-[#ff0a16] transition-colors cursor-pointer">Year
-                  1 · Completed</button>
-              </div>
+          <!-- Luton Sixth Form -->
+          <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-6 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0">
+              <img src="images/lsfc.jpg" alt="Luton Sixth Form College logo" class="h-full w-full object-contain" />
             </div>
-            <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-white">A-Levels</h3>
+                <span class="text-xs font-bold text-[#ff0a16]">2021 – 2023</span>
+              </div>
+              <p class="text-sm text-white/60">Luton Sixth Form College · Luton, Bedfordshire</p>
+              <p class="text-sm text-white/80 mt-2">Maths (A) · Economics (A) · Religious Studies (A)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- QMUL MODULES (NETFLIX SEASONS STYLE) -->
+        <div class="mt-12 bg-[#1a1a1a] border border-white/10 rounded-xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">QMUL Curriculum</p>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">University Modules</h3>
+            </div>
+            <div id="season-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Degree years">
+              <button type="button" data-year="year3"
+                class="season-tab is-active text-xs font-bold uppercase tracking-wider px-4 py-2 rounded border border-white/20 text-white/80 hover:border-[#ff0a16] transition-colors cursor-pointer">Year
+                3 · Current</button>
+              <button type="button" data-year="year2"
+                class="season-tab text-xs font-bold uppercase tracking-wider px-4 py-2 rounded border border-white/20 text-white/80 hover:border-[#ff0a16] transition-colors cursor-pointer">Year
+                2 · Completed</button>
+              <button type="button" data-year="year1"
+                class="season-tab text-xs font-bold uppercase tracking-wider px-4 py-2 rounded border border-white/20 text-white/80 hover:border-[#ff0a16] transition-colors cursor-pointer">Year
+                1 · Completed</button>
+            </div>
+          </div>
+          <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <p class="text-xs uppercase tracking-[0.2em] text-white/50 font-bold mt-12 mb-4">Certifications</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-4 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded bg-white p-1 flex items-center justify-center shrink-0">
+              <img src="images/aws.jpeg" alt="AWS certification" class="h-full w-full object-contain" />
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">AWS Cloud Fundamentals</p>
+              <p class="text-xs text-white/55">Amazon Web Services · 2025</p>
+            </div>
           </div>
 
-          <p class="text-xs uppercase tracking-[0.2em] text-white/50 font-bold mt-12 mb-4">Certifications</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-4 flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded bg-white p-1 flex items-center justify-center shrink-0">
-                <img src="images/aws.jpeg" alt="AWS certification" class="h-full w-full object-contain" />
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white">AWS Cloud Fundamentals</p>
-                <p class="text-xs text-white/55">Amazon Web Services · 2025</p>
-              </div>
+          <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-4 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded bg-white p-1 flex items-center justify-center shrink-0">
+              <img src="images/fcc.jpeg" alt="FreeCodeCamp certification" class="h-full w-full object-contain" />
             </div>
-
-            <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-4 flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded bg-white p-1 flex items-center justify-center shrink-0">
-                <img src="images/fcc.jpeg" alt="FreeCodeCamp certification" class="h-full w-full object-contain" />
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white">Scientific Computing with Python</p>
-                <p class="text-xs text-white/55">FreeCodeCamp · 2024</p>
-              </div>
+            <div>
+              <p class="text-sm font-bold text-white">Scientific Computing with Python</p>
+              <p class="text-xs text-white/55">FreeCodeCamp · 2024</p>
             </div>
+          </div>
 
-            <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-4 flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded bg-white p-1 flex items-center justify-center shrink-0">
-                <img src="images/fcc.jpeg" alt="FreeCodeCamp certification" class="h-full w-full object-contain" />
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white">JS Algorithms &amp; Data Structures</p>
-                <p class="text-xs text-white/55">FreeCodeCamp · 2023</p>
-              </div>
+          <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-4 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded bg-white p-1 flex items-center justify-center shrink-0">
+              <img src="images/fcc.jpeg" alt="FreeCodeCamp certification" class="h-full w-full object-contain" />
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">JS Algorithms &amp; Data Structures</p>
+              <p class="text-xs text-white/55">FreeCodeCamp · 2023</p>
             </div>
           </div>
         </div>
       </div>
-
     </section>
 
     <!-- ==================== WORK ==================== -->
@@ -976,7 +1002,7 @@
         { code: 'Semester 1', name: 'Professional and Research Practice', projectId: null },
         { code: 'Semester 2', name: 'Object-Oriented Programming', projectId: 'horse-sim' },
         { code: 'Semester 2', name: 'Fundamentals of Web Technology', projectId: null },
-        { code: 'Semester 2', name: 'Foundations of Security and Artificial Intelligence', projectId: null },
+        { code: 'Semester 2', name: 'Information Systems Analysis', projectId: null },
         { code: 'Semester 2', name: 'Automata and Formal Languages', projectId: null }
       ]
     };
@@ -1264,7 +1290,7 @@
     searchModal.addEventListener('click', (e) => { if (e.target === searchModal) closeSearch(); });
 
     // ==================== DRAWER & ROUTING ====================
-    const PAGES = ['home', 'work', 'about', 'contact'];
+    const PAGES = ['home', 'work', 'education', 'about', 'contact'];
     const drawer = document.getElementById('side-drawer');
     const drawerOverlay = document.getElementById('drawer-overlay');
     const drawerToggle = document.getElementById('drawer-toggle');
@@ -1279,6 +1305,8 @@
     document.getElementById('drawer-close').addEventListener('click', () => setDrawerOpen(false));
     drawerOverlay.addEventListener('click', () => setDrawerOpen(false));
 
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
     function showPage(id) {
       if (!PAGES.includes(id)) id = 'home';
       PAGES.forEach(p => {
@@ -1290,6 +1318,7 @@
       });
       setDrawerOpen(false);
       window.scrollTo(0, 0);
+      requestAnimationFrame(() => window.scrollTo(0, 0));
     }
 
     document.addEventListener('click', (e) => {
