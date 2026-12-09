@@ -228,6 +228,29 @@
       opacity: 0 !important;
     }
 
+    /* Playful Payway-inspired Coming Soon Hero animations */
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(var(--rot, 0deg));
+      }
+
+      50% {
+        transform: translateY(-6px) rotate(var(--rot, 0deg));
+      }
+    }
+
+    .hero-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-float {
+        animation: none;
+      }
+    }
+
     /* Scroll-reveal animations */
     .reveal {
       opacity: 0;
@@ -636,11 +659,105 @@
 
     <!-- ==================== WORK ==================== -->
     <section id="work" class="page">
+      <!-- PAYWAY-INSPIRED EXPRESSIVE COMING SOON HERO (DARK JEKFLIX EDITION) -->
+      <div class="jekflix-hero border-b border-white/10">
+        <div class="relative z-10 max-w-5xl mx-auto px-6 sm:px-10 py-16 sm:py-20 text-center">
+
+          <!-- Line 1: Bold Display + Tilted Live Toggle Pill -->
+          <div class="flex items-center justify-center gap-4 sm:gap-6 flex-wrap mb-1 sm:mb-2">
+            <span class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-white leading-none">
+              More
+            </span>
+            <div
+              class="hero-float inline-flex items-center bg-[#ff0a16] rounded-full p-1.5 w-20 sm:w-28 h-10 sm:h-14 shadow-[0_12px_30px_rgba(255,10,22,0.4)] border-2 border-white/20"
+              style="--rot: 10deg; transform: rotate(10deg);" aria-hidden="true">
+              <span class="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-white shadow-md"></span>
+            </div>
+          </div>
+
+          <!-- Line 2: Fanned Tech/Project Cards Slot + "projects" -->
+          <div class="flex items-center justify-center gap-4 sm:gap-6 flex-wrap my-3 sm:my-4">
+            <!-- Fanned Mini Cards bursting from a dark pill slot -->
+            <div
+              class="relative inline-flex items-end justify-center px-4 pt-6 pb-2 rounded-2xl bg-[#0e0e0e] border-2 border-white/25 shadow-2xl">
+              <div class="flex items-end -space-x-4 sm:-space-x-3">
+                <div
+                  class="w-12 h-14 sm:w-16 sm:h-20 rounded-lg bg-[#f59e0b] text-black font-black text-[10px] sm:text-xs p-2 flex flex-col justify-between shadow-lg -rotate-12 -translate-y-1">
+                  <span>PY</span><span class="opacity-70 text-[9px]">AI/ML</span>
+                </div>
+                <div
+                  class="w-12 h-14 sm:w-16 sm:h-20 rounded-lg bg-[#10b981] text-black font-black text-[10px] sm:text-xs p-2 flex flex-col justify-between shadow-lg -rotate-6">
+                  <span>RL</span><span class="opacity-70 text-[9px]">MuJoCo</span>
+                </div>
+                <div
+                  class="w-12 h-14 sm:w-16 sm:h-20 rounded-lg bg-[#3b82f6] text-white font-black text-[10px] sm:text-xs p-2 flex flex-col justify-between shadow-lg rotate-3 -translate-y-1">
+                  <span>TS</span><span class="opacity-80 text-[9px]">React</span>
+                </div>
+                <div
+                  class="w-12 h-14 sm:w-16 sm:h-20 rounded-lg bg-[#f3f4f6] text-[#141414] font-black text-[10px] sm:text-xs p-2 flex flex-col justify-between shadow-lg rotate-12">
+                  <span>QMUL</span><span class="opacity-70 text-[9px]">2027</span>
+                </div>
+              </div>
+              <!-- Playful cursor pointer -->
+              <svg
+                class="w-7 h-7 sm:w-8 sm:h-8 text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] absolute -bottom-3 left-5"
+                viewBox="0 0 24 24" fill="currentColor" stroke="#141414" stroke-width="1.5" aria-hidden="true">
+                <path d="M5 3l14 9-6.5 1.8L9 20 5 3z" />
+              </svg>
+            </div>
+
+            <span class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-white leading-none">
+              projects
+            </span>
+          </div>
+
+          <!-- Line 3: Bold Red "coming soon" + Floating Icon Tiles -->
+          <div class="flex items-center justify-center gap-4 sm:gap-6 flex-wrap mt-2 mb-7">
+            <span class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-[#ff0a16] leading-none">
+              coming soon
+            </span>
+            <div class="inline-flex items-center -space-x-2" aria-hidden="true">
+              <div
+                class="hero-float w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-[#1f1f1f] border border-white/15 flex items-center justify-center shadow-xl text-amber-400 text-xl sm:text-2xl"
+                style="--rot: -8deg; transform: rotate(-8deg);">
+                ⚡
+              </div>
+              <div
+                class="hero-float w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-[#2563eb] border border-white/20 flex items-center justify-center shadow-xl text-white text-lg sm:text-xl translate-y-2"
+                style="--rot: 8deg; transform: rotate(8deg);">
+                🔒
+              </div>
+            </div>
+          </div>
+
+          <!-- Centered Subtitle -->
+          <p class="text-sm sm:text-base text-white/70 max-w-xl mx-auto leading-relaxed mb-8">
+            Active university &amp; client builds — including my Final Year Humanoid Robotics project — are hosted on
+            private QMUL Enterprise repos and dropping here as they wrap up.
+          </p>
+
+          <!-- Payway-style Dark Pill CTA with Red Corner Accent -->
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="#education"
+              class="relative overflow-hidden inline-flex items-center justify-center bg-[#0d0d0d] hover:bg-[#1a1a1a] border border-white/20 hover:border-[#ff0a16] text-white font-bold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-xl transition-all group">
+              <span>Read Final Year Project Brief</span>
+              <span
+                class="absolute top-0 right-0 w-0 h-0 border-t-[26px] border-t-[#ff0a16] border-l-[26px] border-l-transparent"></span>
+            </a>
+            <a href="#contact"
+              class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white/65 hover:text-white transition-colors px-3 py-2">
+              Request Walkthrough →
+            </a>
+          </div>
+
+        </div>
+      </div>
+
       <div class="max-w-7xl mx-auto px-6 sm:px-10 pt-12 pb-24">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">Catalog</p>
-            <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">Projects I'm Proud Of</h1>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Projects I'm Proud Of</h2>
           </div>
 
           <!-- Category Filter Pills -->
@@ -674,104 +791,129 @@
 
     <!-- ==================== ABOUT ==================== -->
     <section id="about" class="page">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 pt-12 pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-7">
-          <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">About Me</p>
-          <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-6">A bit about who I am</h1>
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 pt-12 pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-7">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">About Me</p>
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white mb-6">A bit about who I am</h1>
 
-          <div class="space-y-4 text-base text-white/80 leading-relaxed mb-10">
-            <p>
-              I'm a final-year Computer Science student at QMUL with a genuine interest in AI — specifically the way it
-              removes friction from manual, repetitive work.
-              That interest has driven some of my most involved projects: an autonomous LLM routing agent and an Azure
-              function that automates high-frequency stock data collection every 60 seconds.
-            </p>
-            <p>
-              I also have hands-on experience on the data side from my internship at Elastacloud, where I built
-              cloud-based automation pipelines using Python and Azure.
-              I enjoy working across the stack — from database design to front-end — but AI and automation tooling is
-              where I find the most interesting problems.
-            </p>
-            <p>
-              I'm currently looking for internship or placement roles in AI/ML engineering or full-stack development.
-              If something I've built looks relevant to what you're working on, feel free to reach out.
-            </p>
+            <div class="space-y-4 text-base text-white/80 leading-relaxed mb-10">
+              <p>
+                I'm a final-year Computer Science student at QMUL with a genuine interest in AI — specifically the way
+                it
+                removes friction from manual, repetitive work.
+                That interest has driven some of my most involved projects: an autonomous LLM routing agent and an Azure
+                function that automates high-frequency stock data collection every 60 seconds.
+              </p>
+              <p>
+                I also have hands-on experience on the data side from my internship at Elastacloud, where I built
+                cloud-based automation pipelines using Python and Azure.
+                I enjoy working across the stack — from database design to front-end — but AI and automation tooling is
+                where I find the most interesting problems.
+              </p>
+              <p>
+                I'm currently looking for internship or placement roles in AI/ML engineering or full-stack development.
+                If something I've built looks relevant to what you're working on, feel free to reach out.
+              </p>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">Skills &amp; Tools</p>
+            <p class="text-xs text-white/45 mb-4">Click any skill to view matching projects</p>
+            <p class="text-xs uppercase tracking-wider text-white/50 mb-2">Languages</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <button type="button" data-skill="Python"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Python</button>
+              <button type="button" data-skill="JavaScript"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">JavaScript</button>
+              <button type="button" data-skill="TypeScript"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">TypeScript</button>
+              <button type="button" data-skill="Java"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Java</button>
+              <button type="button" data-skill="MySQL"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">SQL</button>
+            </div>
+
+            <p class="text-xs uppercase tracking-wider text-white/50 mb-2">Frameworks &amp; Tools</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-skill="React"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">React</button>
+              <button type="button" data-skill="Node.js"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Node.js</button>
+              <button type="button" data-skill="Azure"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Azure</button>
+              <button type="button" data-skill="Pandas"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Pandas</button>
+              <button type="button" data-skill="Matplotlib"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Matplotlib</button>
+              <button type="button" data-skill="Git"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Git</button>
+              <button type="button" data-skill="Figma"
+                class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Figma</button>
+            </div>
           </div>
 
-          <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold mb-1">Skills &amp; Tools</p>
-          <p class="text-xs text-white/45 mb-4">Click any skill to view matching projects</p>
-          <p class="text-xs uppercase tracking-wider text-white/50 mb-2">Languages</p>
-          <div class="flex flex-wrap gap-2 mb-6">
-            <button type="button" data-skill="Python"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Python</button>
-            <button type="button" data-skill="JavaScript"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">JavaScript</button>
-            <button type="button" data-skill="TypeScript"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">TypeScript</button>
-            <button type="button" data-skill="Java"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Java</button>
-            <button type="button" data-skill="MySQL"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">SQL</button>
-          </div>
+          <div class="lg:col-span-5 space-y-5">
+            <div class="rounded-xl overflow-hidden border border-white/15 bg-[#1c1c1c] shadow-2xl aspect-[4/3]">
+              <img src="images/gh_pfp.jpg" alt="Photo of Zaynab Khan enjoying nature"
+                class="w-full h-full object-cover object-[50%_55%]" />
+            </div>
 
-          <p class="text-xs uppercase tracking-wider text-white/50 mb-2">Frameworks &amp; Tools</p>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-skill="React"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">React</button>
-            <button type="button" data-skill="Node.js"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Node.js</button>
-            <button type="button" data-skill="Azure"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Azure</button>
-            <button type="button" data-skill="Pandas"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Pandas</button>
-            <button type="button" data-skill="Matplotlib"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Matplotlib</button>
-            <button type="button" data-skill="Git"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Git</button>
-            <button type="button" data-skill="Figma"
-              class="skill-filter-pill jekflix-tag text-xs font-semibold px-3.5 py-1 cursor-pointer">Figma</button>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-5">
+                <div class="text-3xl font-black text-[#ff0a16] mb-1">3+</div>
+                <div class="text-xs uppercase tracking-wider text-white/60 font-semibold">Years Learning</div>
+              </div>
+              <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-5">
+                <div class="text-3xl font-black text-[#ff0a16] mb-1">12+</div>
+                <div class="text-xs uppercase tracking-wider text-white/60 font-semibold">Languages &amp; Tools</div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 space-y-6">
-          <div class="rounded-xl overflow-hidden border border-white/15 bg-[#1c1c1c] shadow-2xl">
-            <img src="images/gh_pfp.jpg" alt="Photo of Zaynab Khan enjoying nature" class="w-full object-cover" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-4">
-            <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-5">
-              <div class="text-3xl font-black text-[#ff0a16] mb-1">3+</div>
-              <div class="text-xs uppercase tracking-wider text-white/60 font-semibold">Years Learning</div>
-            </div>
-            <div class="bg-[#1c1c1c] border border-white/10 rounded-lg p-5">
-              <div class="text-3xl font-black text-[#ff0a16] mb-1">12+</div>
-              <div class="text-xs uppercase tracking-wider text-white/60 font-semibold">Languages &amp; Tools</div>
-            </div>
-          </div>
-
-          <!-- LIVE GITHUB STATS & RECENT REPOS -->
-          <div class="bg-[#1c1c1c] border border-white/10 rounded-xl p-5">
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="flex items-center gap-2">
+        <!-- COMPACT GITHUB PROFILE BANNER (OPTION A) -->
+        <div class="mt-14 bg-[#1c1c1c] border border-white/10 rounded-xl p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <div class="flex items-center gap-2 mb-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <p class="text-xs uppercase tracking-[0.18em] text-[#ff0a16] font-bold">GitHub · @khan1021</p>
+                <p class="text-xs uppercase tracking-[0.2em] text-[#ff0a16] font-bold">GitHub · @khan1021</p>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">Code &amp; Open Source</h2>
+              <p class="text-sm text-white/65 leading-relaxed">
+                Public personal projects live on <span class="text-white font-semibold">@khan1021</span>. Additional
+                university &amp; client coursework is hosted on <span class="text-white font-semibold">QMUL GitHub
+                  Enterprise</span> and can't be shared publicly yet — more repos coming soon.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="bg-[#141414] border border-white/10 rounded-lg px-4 py-3 text-center min-w-[105px]">
+                <div id="gh-repos-count" class="text-2xl font-black text-white leading-none">—</div>
+                <div class="text-[10px] uppercase tracking-wider text-white/50 mt-1.5">Public Repos</div>
+              </div>
+              <div class="bg-[#141414] border border-white/10 rounded-lg px-4 py-3 text-center min-w-[105px]">
+                <div id="gh-since-year" class="text-2xl font-black text-white leading-none">—</div>
+                <div class="text-[10px] uppercase tracking-wider text-white/50 mt-1.5">Active Since</div>
               </div>
               <a href="https://github.com/khan1021" target="_blank" rel="noopener"
-                class="text-xs font-bold text-white/60 hover:text-white transition-colors">Profile →</a>
+                class="bg-[#ff0a16] hover:bg-[#e50914] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-4 rounded-lg transition-colors">
+                Visit GitHub →
+              </a>
             </div>
-            <div class="grid grid-cols-2 gap-3 mb-4">
-              <div class="bg-[#141414] border border-white/10 rounded-lg p-3">
-                <div id="gh-repos-count" class="text-xl font-black text-white">—</div>
-                <div class="text-[11px] uppercase tracking-wider text-white/50">Public Repos</div>
-              </div>
-              <div class="bg-[#141414] border border-white/10 rounded-lg p-3">
-                <div id="gh-since-year" class="text-xl font-black text-white">—</div>
-                <div class="text-[11px] uppercase tracking-wider text-white/50">Active Since</div>
-              </div>
-            </div>
-            <p class="text-[11px] uppercase tracking-wider text-white/45 font-semibold mb-2">Recently Updated</p>
-            <div id="gh-recent-repos" class="space-y-2 text-xs text-white/70">
-              <p class="text-white/45">Loading repositories…</p>
+          </div>
+
+          <!-- Contribution Activity Heatmap -->
+          <div id="gh-heatmap-wrap" class="mt-6 pt-6 border-t border-white/10">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-white/45 font-bold mb-3">Contribution Activity</p>
+            <div class="bg-[#141414] border border-white/10 rounded-lg p-4 overflow-x-auto">
+              <img
+                src="https://ghchart.rshah.org/ff0a16/khan1021"
+                alt="GitHub contribution chart for khan1021"
+                class="w-full min-w-[600px] h-auto"
+                style="filter: invert(0.91) hue-rotate(180deg) saturate(2.2);"
+                onerror="document.getElementById('gh-heatmap-wrap').classList.add('hidden')"
+              />
             </div>
           </div>
         </div>
@@ -1499,31 +1641,17 @@
     (function loadGitHubStats() {
       const reposEl = document.getElementById('gh-repos-count');
       const sinceEl = document.getElementById('gh-since-year');
-      const listEl = document.getElementById('gh-recent-repos');
-      if (!reposEl || !listEl) return;
+      if (!reposEl || !sinceEl) return;
 
-      Promise.all([
-        fetch('https://api.github.com/users/khan1021').then(r => r.ok ? r.json() : null),
-        fetch('https://api.github.com/users/khan1021/repos?sort=updated&per_page=3').then(r => r.ok ? r.json() : null)
-      ]).then(([user, repos]) => {
-        if (user) {
-          reposEl.textContent = user.public_repos ?? '—';
-          sinceEl.textContent = user.created_at ? new Date(user.created_at).getFullYear() : '—';
-        }
-        if (Array.isArray(repos) && repos.length > 0) {
-          listEl.innerHTML = repos.map(r => `
-            <a href="${r.html_url}" target="_blank" rel="noopener"
-              class="flex items-center justify-between gap-2 bg-[#141414] border border-white/10 hover:border-[#ff0a16]/60 rounded px-3 py-2 transition-colors">
-              <span class="font-bold text-white truncate">${r.name}</span>
-              <span class="text-[11px] text-white/50 shrink-0">${r.language || 'Code'}</span>
-            </a>
-          `).join('');
-        } else {
-          listEl.innerHTML = '<a href="https://github.com/khan1021" target="_blank" rel="noopener" class="text-[#ff0a16] hover:underline">View repositories on GitHub →</a>';
-        }
-      }).catch(() => {
-        listEl.innerHTML = '<a href="https://github.com/khan1021" target="_blank" rel="noopener" class="text-[#ff0a16] hover:underline">View repositories on GitHub →</a>';
-      });
+      fetch('https://api.github.com/users/khan1021')
+        .then(r => r.ok ? r.json() : null)
+        .then(user => {
+          if (user) {
+            reposEl.textContent = user.public_repos ?? '—';
+            sinceEl.textContent = user.created_at ? new Date(user.created_at).getFullYear() : '—';
+          }
+        })
+        .catch(() => {});
     })();
 
     window.addEventListener('hashchange', () => showPage(location.hash.replace('#', '')));
